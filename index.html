@@ -15,15 +15,21 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
     <!-- CSS personalizado -->
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
     <!-- Header/Navbar -->
     <header>
-      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <nav class="navbar navbar-expand-lg navbar-dark fixed-top site-navbar">
         <div class="container">
-          <a class="navbar-brand" href="#">Projeto IA</a>
+          <a class="navbar-brand" href="#home">Projeto IA</a>
           <button
             class="navbar-toggler"
             type="button"
@@ -50,14 +56,14 @@
                 <a class="nav-link" href="#contato">Contato</a>
               </li>
             </ul>
-            <form class="d-flex">
+            <form class="d-flex site-search">
               <input
                 class="form-control me-2"
                 type="search"
-                placeholder="Pesquisar..."
+                placeholder="Explorar tendências..."
                 aria-label="Search"
               />
-              <button class="btn btn-outline-light" type="submit">
+              <button class="btn btn-outline-light" type="submit" aria-label="Pesquisar">
                 <i class="fas fa-search"></i>
               </button>
             </form>
@@ -67,8 +73,8 @@
     </header>
 
     <!-- Slideshow -->
-    <section id="home" class="mt-5 pt-4">
-      <div id="carouselIA" class="carousel slide" data-bs-ride="carousel">
+    <section id="home" class="hero-section">
+      <div id="carouselIA" class="carousel slide hero-carousel" data-bs-ride="carousel">
         <div class="carousel-indicators">
           <button
             type="button"
@@ -139,15 +145,76 @@
           <span class="carousel-control-next-icon"></span>
         </button>
       </div>
+      <div class="hero-overlay">
+        <div class="container">
+          <div class="hero-panel" data-animate="hero-panel">
+            <span class="section-tag">Experiências digitais com IA</span>
+            <h1>Um website sobre Inteligência Artificial com narrativa visual, dados e interação.</h1>
+            <p class="hero-copy">
+              Do machine learning ao deep learning, esta página apresenta tendências, casos práticos e uma experiência mais premium com animações suaves e foco em clareza.
+            </p>
+            <div class="hero-actions">
+              <a href="#galeria" class="btn btn-primary btn-lg">Explorar conteúdos</a>
+              <a href="#contato" class="btn btn-outline-light btn-lg">Falar com a equipa</a>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-card" data-animate="stagger-card">
+                <strong>86B$</strong>
+                <span>mercado global de IA em 2023</span>
+              </div>
+              <div class="metric-card" data-animate="stagger-card">
+                <strong>24/7</strong>
+                <span>assistência automatizada e escalável</span>
+              </div>
+              <div class="metric-card" data-animate="stagger-card">
+                <strong>6</strong>
+                <span>setores analisados nos gráficos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="insight-strip">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="insight-card" data-animate="fade-up">
+              <span class="section-tag">Estratégia</span>
+              <h3>Produtos mais inteligentes</h3>
+              <p>Soluções assistidas por IA reduzem fricção, aceleram decisões e personalizam jornadas digitais.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="insight-card" data-animate="fade-up">
+              <span class="section-tag">Dados</span>
+              <h3>Leitura clara do impacto</h3>
+              <p>Gráficos, conteúdos explicativos e um chatbot simples criam uma narrativa acessível para diferentes públicos.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="insight-card" data-animate="fade-up">
+              <span class="section-tag">Operação</span>
+              <h3>Captação com persistência</h3>
+              <p>O formulário passou a guardar contactos numa base de dados SQLite através de uma API local em Flask.</p>
+            </article>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Galeria de Imagens -->
-    <section id="galeria" class="py-5 bg-light">
+    <section id="galeria" class="py-5 section-soft">
       <div class="container">
-        <h2 class="text-center mb-5">Inteligencia Artificial</h2>
+        <div class="section-heading text-center" data-animate="fade-up">
+          <span class="section-tag">Tecnologias em destaque</span>
+          <h2>Inteligência Artificial e ecossistemas complementares</h2>
+          <p>Uma curadoria visual com temas que normalmente surgem lado a lado em projetos de transformação digital.</p>
+        </div>
         <div class="row g-4">
           <div class="col-md-4 col-sm-6">
-            <div class="card gallery-item">
+            <div class="card gallery-item" data-animate="stagger-card">
               <img
                 src="img/robot.jpg"
                 class="card-img-top"
@@ -169,7 +236,7 @@
             </div>
           </div>
           <div class="col-md-4 col-sm-6">
-            <div class="card gallery-item">
+            <div class="card gallery-item" data-animate="stagger-card">
               <img
                 src="img/IoT.jpg"
                 class="card-img-top"
@@ -191,7 +258,7 @@
             </div>
           </div>
           <div class="col-md-4 col-sm-6">
-            <div class="card gallery-item">
+            <div class="card gallery-item" data-animate="stagger-card">
               <img
                 src="img/blockchain01.jpg"
                 class="card-img-top"
@@ -425,10 +492,14 @@
     <!-- Seção Equipe -->
     <section id="equipe" class="py-5">
       <div class="container">
-        <h2 class="text-center mb-5">Nossa Equipe</h2>
+        <div class="section-heading text-center" data-animate="fade-up">
+          <span class="section-tag">Especialistas</span>
+          <h2>Nossa Equipe</h2>
+          <p>Perfis multidisciplinares para ligar conhecimento técnico, design de produto e análise de dados.</p>
+        </div>
         <div class="row g-4">
           <div class="col-lg-3 col-md-6">
-            <div class="card team-card">
+            <div class="card team-card" data-animate="stagger-card">
               <img
                 src="img/equipa01.png"
                 class="card-img-top"
@@ -446,7 +517,7 @@
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
-            <div class="card team-card">
+            <div class="card team-card" data-animate="stagger-card">
               <img
                 src="img/equipa02.png"
                 class="card-img-top"
@@ -464,7 +535,7 @@
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
-            <div class="card team-card">
+            <div class="card team-card" data-animate="stagger-card">
               <img
                 src="img/equipa04.png"
                 class="card-img-top"
@@ -482,7 +553,7 @@
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
-            <div class="card team-card">
+            <div class="card team-card" data-animate="stagger-card">
               <img
                 src="img/equipa03.png"
                 class="card-img-top"
@@ -506,12 +577,16 @@
     </section>
 
     <!-- Seção Gráficos -->
-    <section id="graficos" class="py-5 bg-light">
+    <section id="graficos" class="py-5 section-soft">
       <div class="container">
-        <h2 class="text-center mb-5">Gráficos sobre IA</h2>
+        <div class="section-heading text-center" data-animate="fade-up">
+          <span class="section-tag">Inteligência de mercado</span>
+          <h2>Gráficos sobre IA</h2>
+          <p>Uma leitura rápida do crescimento do mercado e da distribuição dos principais casos de uso.</p>
+        </div>
         <div class="row">
           <div class="col-md-6">
-            <div class="card mb-4">
+            <div class="card chart-card mb-4" data-animate="fade-up">
               <div class="card-body">
                 <h5 class="card-title">Crescimento do Mercado de IA</h5>
                 <canvas id="marketGrowthChart" height="300"></canvas>
@@ -519,7 +594,7 @@
             </div>
           </div>
           <div class="col-md-6">
-            <div class="card">
+            <div class="card chart-card" data-animate="fade-up">
               <div class="card-body">
                 <h5 class="card-title">Aplicações de IA por Setor</h5>
                 <canvas id="applicationsChart" height="300"></canvas>
@@ -533,44 +608,54 @@
     <!-- Seção Formulário e Chatbot -->
     <section id="contato" class="py-5">
       <div class="container">
-        <div class="row">
+        <div class="section-heading text-center" data-animate="fade-up">
+          <span class="section-tag">Conexão</span>
+          <h2>Entre em contacto com um pedido ou proposta</h2>
+          <p>Os dados enviados no formulário ficam guardados localmente em base de dados para acompanhamento posterior.</p>
+        </div>
+        <div class="row g-4 align-items-stretch">
           <div class="col-lg-6">
-            <h2 class="mb-4">Entre em Contato</h2>
-            <form id="contactForm">
-              <div class="mb-3">
-                <label for="name" class="form-label">Nome</label>
-                <input type="text" class="form-control" id="name" required />
-              </div>
-              <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" required />
-              </div>
-              <div class="mb-3">
-                <label for="subject" class="form-label">Assunto</label>
-                <select class="form-select" id="subject">
-                  <option value="info">Informação</option>
-                  <option value="support">Suporte</option>
-                  <option value="partnership">Parceria</option>
-                  <option value="other">Outro</option>
-                </select>
-              </div>
-              <div class="mb-3">
-                <label for="message" class="form-label">Mensagem</label>
-                <textarea
-                  class="form-control"
-                  id="message"
-                  rows="5"
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" class="btn btn-primary">
-                Enviar Mensagem
-              </button>
-            </form>
+            <div class="contact-panel" data-animate="fade-up">
+              <h3 class="mb-3">Formulário</h3>
+              <p class="contact-intro">Use este canal para pedir mais informação, suporte ou parcerias ligadas ao projeto.</p>
+              <form id="contactForm">
+                <div class="mb-3">
+                  <label for="name" class="form-label">Nome</label>
+                  <input type="text" class="form-control" id="name" name="name" required />
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" name="email" required />
+                </div>
+                <div class="mb-3">
+                  <label for="subject" class="form-label">Assunto</label>
+                  <select class="form-select" id="subject" name="subject">
+                    <option value="info">Informação</option>
+                    <option value="support">Suporte</option>
+                    <option value="partnership">Parceria</option>
+                    <option value="other">Outro</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="message" class="form-label">Mensagem</label>
+                  <textarea
+                    class="form-control"
+                    id="message"
+                    name="message"
+                    rows="5"
+                    required
+                  ></textarea>
+                </div>
+                <div id="formStatus" class="form-status" aria-live="polite"></div>
+                <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+                  Enviar Mensagem
+                </button>
+              </form>
+            </div>
           </div>
           <div class="col-lg-6">
-            <div class="chatbot-container">
-              <div class="chatbot-header bg-primary text-white p-3 rounded-top">
+            <div class="chatbot-container" data-animate="fade-up">
+              <div class="chatbot-header p-3 rounded-top">
                 <h5 class="mb-0">Chatbot de IA</h5>
               </div>
               <div class="chatbot-body bg-light p-3" id="chatbotMessages">
@@ -660,6 +745,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Chart.js para gráficos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <!-- JS personalizado -->
     <script src="js/script.js"></script>
   </body>

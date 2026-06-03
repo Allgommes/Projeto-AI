@@ -29,22 +29,33 @@ Projeto-AI/
 
 ## Como Executar
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/Allgommes/Projeto-AI.git
-   ```
+1. **Instale as dependências Python:**
 
-2. **Instale as dependências** (se houver um arquivo requirements.txt):
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Execute o script principal:**
+2. **Inicie o servidor local do website:**
+
    ```bash
-   python Projeto-AI/main.py
+   python app.py
    ```
 
-4. **Explore os diretórios** para entender os modelos, dados e funções auxiliares disponíveis.
+3. **Abra o navegador** em `http://127.0.0.1:5000`.
+
+4. **Base de dados do formulário:**
+   Cada submissão do formulário de contacto é guardada localmente em `data/contacts.db`.
+
+5. **Explore os diretórios** para entender os modelos, dados e funções auxiliares disponíveis.
+
+## Documentação
+
+A documentação do projeto está agora organizada na pasta `docs/`.
+
+- `docs/README.md`: índice da documentação
+- `docs/architecture.md`: visão de arquitetura
+- `docs/development.md`: execução e manutenção local
+- `docs/github-structure.md`: organização de `.github`
 
 ## Contribuição
 
