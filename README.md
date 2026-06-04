@@ -1,59 +1,107 @@
 # Projeto-AI
 
-Bem-vindo ao diretório **Projeto-AI** do repositório [Projeto-AI](https://github.com/Allgommes/Projeto-AI)!
+Projeto web com Flask para apresentar conteudo de IA e recolher mensagens de contacto.
+O backend persiste os dados em SQLite local.
 
-Este espaço contém os arquivos centrais do projeto, que tem como objetivo explorar aplicações de inteligência artificial (IA) com exemplos práticos e implementações didáticas.
+## Tecnologias
 
-## Sobre o Projeto
+- Python 3
+- Flask 3.1.1
+- HTML, CSS e JavaScript
+- SQLite
 
-O **Projeto-AI** reúne algoritmos, experimentos e estudos relacionados à IA, abrangendo temas como:
+## Estrutura do projeto
 
-- Aprendizado de máquina (Machine Learning)
-- Redes neurais artificiais
-- Processamento de dados
-- Análise de resultados e visualização
-- Aplicações práticas em diferentes domínios
-
-## Estrutura do Diretório
-
-Os arquivos e subpastas deste diretório apresentam códigos, datasets, modelos e documentação relevante para o desenvolvimento e testes das soluções propostas.
-
-```
+```text
 Projeto-AI/
-├── datasets/     # Conjuntos de dados utilizados nos experimentos
-├── modelos/      # Modelos treinados e scripts de treinamento
-├── utils/        # Funções auxiliares e ferramentas de apoio
-├── main.py       # Script principal para execução dos experimentos
-└── README.md     # Este arquivo de documentação
+|- app.py
+|- index.html
+|- requirements.txt
+|- css/
+|  |- styles.css
+|- js/
+|  |- script.js
+|- data/
+|  |- contacts.db
+|- docs/
+|  |- README.md
+|  |- architecture.md
+|  |- development.md
+|  |- github-structure.md
 ```
 
-## Como Executar
+## Clonar o projeto
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/Allgommes/Projeto-AI.git
-   ```
+```bash
+git clone https://github.com/Allgommes/Projeto-AI.git
+cd Projeto-AI
+```
 
-2. **Instale as dependências** (se houver um arquivo requirements.txt):
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Instalar e iniciar
 
-3. **Execute o script principal:**
-   ```bash
-   python Projeto-AI/main.py
-   ```
+### Windows PowerShell
 
-4. **Explore os diretórios** para entender os modelos, dados e funções auxiliares disponíveis.
+```powershell
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py
+```
 
-## Contribuição
+### Linux/macOS
 
-Sugestões, correções e novas funcionalidades são bem-vindas! Abra uma issue ou envie um pull request para contribuir com o projeto.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
 
-## Licença
+Abrir no navegador:
 
-Este projeto está licenciado sob a MIT License.
+```text
+http://127.0.0.1:5000
+```
 
----
+## Validacoes rapidas
 
-**Siga aprendendo e inovando com IA!**
+```bash
+python -m py_compile app.py
+```
+
+## Endpoints
+
+- `GET /` serve a pagina principal
+- `GET /api/health` devolve estado da API
+- `POST /api/contact` guarda mensagens de contacto em `data/contacts.db`
+
+## Seguranca e dados sensiveis
+
+- Nao foram encontrados segredos hardcoded no codigo-fonte do projeto.
+- O ficheiro `data/contacts.db` pode conter dados pessoais do formulario; nao deve ser partilhado.
+- O `.gitignore` ja protege `.venv`, `.env` e `data/contacts.db` para evitar leaks acidentais.
+- Em producao, recomenda-se executar Flask com `debug=False`.
+
+## Imagens do projeto
+
+![Screenshot da interface 1](https://drive.google.com/uc?export=view&id=1C4lFew1fPBk1zOAvMnoyBm9-U8RViYhc)
+
+![Screenshot da interface 2](https://drive.google.com/uc?export=view&id=1HCMkK46tTMht-BJl7rXiOeClKNFwbisZ)
+
+![Screenshot da interface 3](https://drive.google.com/uc?export=view&id=1yW80uCAaohlDs3eE0u5a5DnLPFSIAibj)
+
+![Screenshot da interface 4](https://drive.google.com/uc?export=view&id=1vAP5M5Gy1sdOjzid6EvWhrLgDYmxWeD7)
+
+![Screenshot da interface 5](https://drive.google.com/uc?export=view&id=17WAxpCokOmamsPJdOsoRIl8TuRMgfKZI)
+
+## Documentacao
+
+- `docs/README.md`
+- `docs/architecture.md`
+- `docs/development.md`
+- `docs/github-structure.md`
+
+## Licenca
+
+Projeto sob licenca MIT.

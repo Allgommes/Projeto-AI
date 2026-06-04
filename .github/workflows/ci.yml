@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Validate backend syntax
+        run: python -m py_compile app.py
+
+      - name: Validate contact API contract
+        run: |
+          python - <<'PY'
+          from app import app, init_database
+
+          init_database()
+          client = app.test_client()
+
+          response = client.post(
+              "/api/contact",
+              json={
+                  "name": "CI Check",
+                  "email": "ci@example.com",
+                  "subject": "info",
+                  "message": "Mensagem automatica de validacao.",
+              },
+          )
+
+          assert response.status_code == 201, response.get_data(as_text=True)
+          PY
