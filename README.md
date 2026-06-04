@@ -85,15 +85,15 @@ python -m py_compile app.py
 
 ## Imagens do projeto
 
-![Screenshot da interface 1](https://drive.google.com/uc?export=view&id=1C4lFew1fPBk1zOAvMnoyBm9-U8RViYhc)
+![Screenshot da interface 1](imagens_readme/01-ProjetoAI-WebSite.png)
 
-![Screenshot da interface 2](https://drive.google.com/uc?export=view&id=1HCMkK46tTMht-BJl7rXiOeClKNFwbisZ)
+![Screenshot da interface 2](imagens_readme/02-ProjetoAI-WebSite.png)
 
-![Screenshot da interface 3](https://drive.google.com/uc?export=view&id=1yW80uCAaohlDs3eE0u5a5DnLPFSIAibj)
+![Screenshot da interface 3](imagens_readme/03-ProjetoAI-WebSite.png)
 
-![Screenshot da interface 4](https://drive.google.com/uc?export=view&id=1vAP5M5Gy1sdOjzid6EvWhrLgDYmxWeD7)
+![Screenshot da interface 4](imagens_readme/04-ProjetoAI-WebSite.png)
 
-![Screenshot da interface 5](https://drive.google.com/uc?export=view&id=17WAxpCokOmamsPJdOsoRIl8TuRMgfKZI)
+![Screenshot da interface 5](imagens_readme/05-ProjetoAI-WebSite.png)
 
 ## Documentacao
 
